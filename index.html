@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التميز - مركز التحفيظ الرقمي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <div class="logo-area">
+                <div class="logo-circle">
+                    <i data-lucide="shield-check" class="logo-icon"></i>
+                </div>
+                <h1>بوابة المشرفين</h1>
+                <p>نظام الإدارة الذكية والتقييم المتكامل</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>هوية المشرف</label>
+                    <select id="username" required>
+                        <option value="">اختر الاسم</option>
+                        <option value="أمين">أمين</option>
+                        <option value="معاذ">معاذ</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="password" placeholder="••••" required>
+                </div>
+                <button type="submit" class="btn-primary">دخول النظام</button>
+            </form>
+            <div class="parent-access-shortcut">
+                <button onclick="openParentPortal()" class="btn-portal-link">
+                    <i data-lucide="qr-code"></i> بوابة استعلام الأهالي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-app" class="screen" style="display: none;">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="admin-badge">
+                    <div class="avatar-box"><i data-lucide="user"></i></div>
+                    <div class="admin-details">
+                        <span id="display-admin-name"></span>
+                        <small>مشرف المركز</small>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li onclick="showSection('dashboard')" class="nav-item active" id="nav-dashboard">
+                        <i data-lucide="layout-grid"></i> لوحة التحكم
+                    </li>
+                    <li onclick="showSection('students-list')" class="nav-item" id="nav-students">
+                        <i data-lucide="users"></i> إدارة الطلاب
+                    </li>
+                    <li onclick="showSection('attendance')" class="nav-item" id="nav-attendance">
+                        <i data-lucide="clipboard-check"></i> التحضير اليومي
+                    </li>
+                    <li onclick="showSection('activity-log')" class="nav-item" id="nav-logs">
+                        <i data-lucide="activity"></i> سجل العمليات
+                    </li>
+                    <li onclick="showSection('settings')" class="nav-item" id="nav-settings">
+                        <i data-lucide="settings"></i> الإعدادات
+                    </li>
+                </ul>
+            </nav>
+            <button onclick="logout()" class="logout-btn">
+                <i data-lucide="log-out"></i> خروج آمن
+            </button>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard -->
+            <section id="dashboard-section" class="content-section">
+                <header class="section-header">
+                    <div>
+                        <h2>لوحة الشرف</h2>
+                        <p>أفضل 10 طلاب متميزين لهذا الأسبوع</p>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="mini-stat">
+                            <span class="label">إجمالي الطلاب</span>
+                            <span id="total-students" class="val">0</span>
+                        </div>
+                    </div>
+                </header>
+                
+                <div id="honor-roll-grid" class="honor-roll-grid"></div>
+
+                <div class="action-card">
+                    <h3><i data-lucide="user-plus"></i> إضافة طالب جديد</h3>
+                    <form id="add-student-form" class="horizontal-form">
+                        <input type="text" id="new-name" placeholder="الاسم الكامل" required>
+                        <input type="text" id="new-national-id" placeholder="رقم الهوية" required>
+                        <input type="text" id="new-level" placeholder="الحلقة / المستوى">
+                        <button type="submit" class="btn-add">تسجيل</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Students List -->
+            <section id="students-list-section" class="content-section" style="display: none;">
+                <header class="section-header">
+                    <h2>إدارة التقييمات</h2>
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="بحث عن طالب..." id="table-search">
+                    </div>
+                </header>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الطالب</th>
+                                <th>المستوى</th>
+                                <th>الحفظ (40)</th>
+                                <th>الحضور (30)</th>
+                                <th>السلوك (30)</th>
+                                <th>المجموع</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Attendance -->
+            <section id="attendance-section" class="content-section" style="display: none;">
+                <header class="section-header">
+                    <h2>رصد حضور اليوم</h2>
+                    <span class="date-badge" id="current-date"></span>
+                </header>
+                <div class="attendance-grid" id="attendance-list"></div>
+                <div class="action-bar">
+                    <button class="btn-save-attendance" onclick="saveAttendance()">
+                        <i data-lucide="save"></i> حفظ كشف الحضور
+                    </button>
+                </div>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings-section" class="content-section" style="display: none;">
+                <header class="section-header">
+                    <h2>إعدادات الحساب</h2>
+                </header>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>تغيير كلمة المرور</h3>
+                        <form id="change-pass-form">
+                            <div class="input-group">
+                                <label>كلمة المرور الحالية</label>
+                                <input type="password" id="old-pass" required>
+                            </div>
+                            <div class="input-group">
+                                <label>كلمة المرور الجديدة</label>
+                                <input type="password" id="new-pass" required>
+                            </div>
+                            <button type="submit" class="btn-primary">تحديث كلمة السر</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs -->
+            <section id="activity-log-section" class="content-section" style="display: none;">
+                <header class="section-header">
+                    <h2>سجل التعديلات</h2>
+                </header>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المشرف</th>
+                                <th>النوع</th>
+                                <th>البيان</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-log-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تحديث بيانات وتقييم الطالب</h3>
+                <button onclick="closeEditModal()" class="close-btn">&times;</button>
+            </div>
+            <form id="edit-student-form">
+                <input type="hidden" id="edit-student-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="edit-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهوية</label>
+                        <input type="text" id="edit-national-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المستوى</label>
+                        <input type="text" id="edit-level">
+                    </div>
+                    <div class="form-group">
+                        <label>آخر آية</label>
+                        <input type="number" id="edit-last-ayah">
+                    </div>
+                    <div class="form-group highlight">
+                        <label>تقييم الحفظ (0-40)</label>
+                        <input type="number" id="edit-hifz-grade" min="0" max="40">
+                    </div>
+                    <div class="form-group highlight">
+                        <label>درجة السلوك (0-30)</label>
+                        <input type="number" id="edit-behavior-grade" min="0" max="30">
+                    </div>
+                </div>
+                <div class="score-preview">
+                    <span>درجة الحضور التلقائية: <strong id="preview-att-score">0</strong> / 30</span>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-save">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Parent Portal Overlay -->
+    <div id="parent-portal" class="overlay">
+        <div class="portal-card">
+            <button class="close-overlay" onclick="closeParentPortal()">&times;</button>
+            <div class="portal-header">
+                <i data-lucide="search" class="search-icon"></i>
+                <h2>استعلام ولي الأمر</h2>
+                <p>متابعة مستوى الطالب ونتائجه</p>
+            </div>
+            <div class="portal-search">
+                <input type="text" id="search-national-id" placeholder="أدخل رقم هوية الطالب">
+                <button onclick="performParentSearch()" class="btn-search-trigger">بحث</button>
+            </div>
+            <div id="search-result" class="result-area"></div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
